@@ -29,11 +29,10 @@ A patient sends one request to nearby pharmacies and compares their replies befo
 
 ## Local demo
 
-Use a fresh copy for the demo. The app attempts to load `config.js` at startup. Leaving that file out of the demo folder keeps requests in browser storage.
+The `?demo=1` link skips backend initialization and keeps simulated requests in this browser. Opening the app without the flag still tries the configured backend.
 
 1. [Download the source ZIP](https://github.com/Yuwi0gg/MedFindlk/archive/refs/heads/main.zip) and extract it.
-2. In the extracted copy only, move `config.js` outside the extracted folder if present. Keep this copy local. Leave any deployed configuration unchanged.
-3. Open a terminal in the folder containing `index.html` and run one of the commands below with Python 3.
+2. Open a terminal in the folder containing `index.html` and run one of the commands below with Python 3.
 
 **Windows**
 
@@ -47,7 +46,9 @@ py -m http.server 8000 --bind 127.0.0.1
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local app](http://127.0.0.1:8000/) in a fresh private window. Confirm that **Demo mode** appears before entering anything. A connection notice about the missing `config.js` is expected in this setup. Stop the server with Ctrl+C.
+Open [the local demo](http://127.0.0.1:8000/?demo=1) in a fresh private window. Keep `?demo=1` in the address and check for **Demo mode** before entering sample data. Stop the server with Ctrl+C.
+
+To check this flow from the repository root with Node.js 20 or newer, run `node --test tests/demo.test.cjs`. The tests use simulated browser elements and never connect to Supabase.
 
 ### Sample request
 

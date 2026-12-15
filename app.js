@@ -170,5 +170,9 @@ if(state.session){const [{data:reqs,error:reqErr},{data:res,error:resErr},{data:
  sb.rpc('get_incoming_requests')
 ]);if(reqErr)throw reqErr;if(resErr)throw resErr;if(membersErr)throw membersErr;if(targetsErr)throw targetsErr;requests=reqs||[];responses=res||[];state.assignedPharmacies=(members||[]).map(m=>m.pharmacies).filter(Boolean);incoming=(targets||[]).map(x=>({id:x.request_id,target_id:x.target_id,pharmacy_id:x.pharmacy_id,medicine_name:x.medicine_name,strength:x.strength,dosage_form:x.dosage_form,quantity:x.quantity,city:x.city,urgency:x.urgency,created_at:x.created_at,expires_at:x.expires_at,status:x.status}));if(!state.assignedPharmacies.some(p=>p.id===state.activePharmacy))state.activePharmacy=state.assignedPharmacies[0]?.id||'';}
 state.data={pharmacies:pharmacies||[],requests,responses,incoming};}
-render();initLive();
+// A shared demo link must never start a configured Supabase session.
+render();
+if (new URLSearchParams(location.search).get('demo') !== '1') {
+  initLive();
+}
 if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.info('PWA offline cache unavailable',err)));}
