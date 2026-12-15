@@ -1,8 +1,19 @@
-# MediFind LK — v0.1 working prototype
+# MediFind LK
 
-**Status:** functional interactive demo, optional real Supabase backend. **NOT** a live medicine availability service yet.
+**Medicine availability enquiries · Web prototype**
 
-MediFind LK helps patients send medicine enquiries to participating pharmacies, receive pharmacist-confirmed availability responses, and contact a pharmacy to verify stock before travelling.
+A patient sends one request to nearby pharmacies and compares their replies before travelling. Each confirmation expires after 30 minutes. The local demo uses fictional pharmacies and sample stock.
+
+[Try the demo](#local-demo) · [Walk through a request](#sample-request) · [View the dashboard](https://github.com/Yuwi0gg/Yuwi_Portfolio/blob/main/work/med.png) · [Application logic](app.js) · [Styles](styles.css)
+
+> This prototype does not report real stock. Use fictional data for testing.
+
+<details>
+<summary>Preview the patient dashboard</summary>
+
+<img src="https://raw.githubusercontent.com/Yuwi0gg/Yuwi_Portfolio/main/work/med.png" width="640" alt="MediFind demo showing the medicine search form, sample pharmacies and recent requests">
+
+</details>
 
 ## What's in this package
 
@@ -16,38 +27,42 @@ MediFind LK helps patients send medicine enquiries to participating pharmacies, 
 
 **Not included yet:** native Android/iOS app binaries, automatic push alerts, prescription upload, payments, pharmacy inventory integrations, pharmacy licences, a real verified pharmacy network, and formal security/regulatory approval. There are no real pharmacy listings in the demo.
 
-## A. Try the prototype locally — easiest path
+## Local demo
 
-1. Unzip the folder `medifind-lk-v0.1`.
-2. On Windows, open a terminal in the extracted folder.
-3. If Python is installed, run:
+Use a fresh copy for the demo. The app attempts to load `config.js` at startup. Leaving that file out of the demo folder keeps requests in browser storage.
 
-   ```powershell
-   py -m http.server 8000
-   ```
+1. [Download the source ZIP](https://github.com/Yuwi0gg/MedFindlk/archive/refs/heads/main.zip) and extract it.
+2. In the extracted copy only, move `config.js` outside the extracted folder if present. Keep this copy local. Leave any deployed configuration unchanged.
+3. Open a terminal in the folder containing `index.html` and run one of the commands below with Python 3.
 
-   On other systems: `python3 -m http.server 8000`.
-4. Open **http://localhost:8000** in Chrome, Opera, or Edge.
-5. Use the left menu (or the phone's bottom navigation) to switch between **Home**, **Find a medicine**, **My requests**, **Pharmacy portal**, and **Admin**.
+**Windows**
 
-The demo does not need npm, a Supabase account or a credit card. It does not submit medicine enquiries to real pharmacies.
+```powershell
+py -m http.server 8000 --bind 127.0.0.1
+```
 
-### Test the full patient → pharmacy flow
+**macOS or Linux**
 
-1. Select **Request medicine** on the home screen.
-2. Enter e.g. `Metformin`, `500 mg`, `Tablet`, `30`, and `Maharagama`, then **Simulate request**.
-3. Open **Pharmacy portal**. Choose **Sample Pharmacy — Maharagama** (or another matched sample pharmacy) from the switcher.
-4. Find your request and choose **Available** or **Limited stock** to simulate the pharmacy response.
-5. Open **My requests** to see the new status and the time of the confirmation.
-6. Open **Admin dashboard** to try creating a sample pharmacy, then mark it verified.
-7. Select the round **MF** account icon at the top to reset demo data.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-Each action only changes your **own browser**. It is *not* shared across devices or real pharmacies in demo mode.
+Open [the local app](http://127.0.0.1:8000/) in a fresh private window. Confirm that **Demo mode** appears before entering anything. A connection notice about the missing `config.js` is expected in this setup. Stop the server with Ctrl+C.
+
+### Sample request
+
+1. Select **Request medicine** and enter `Metformin`, `500 mg`, `Tablet`, quantity `30`, and `Maharagama`. Leave the radius at 10 km.
+2. Select **Simulate request**. The new enquiry should appear in **My requests**.
+3. Open **Pharmacy portal** in the same browser and select **Sample Pharmacy — Maharagama**.
+4. Find the new enquiry, select **Available**, then **Simulate response**.
+5. Return to **My requests** to see the confirmation and its time. The reply is valid for 30 minutes.
+
+The sample data stays in that browser. To start again, open the **MF** account menu and reset the demo data.
 
 ## B. Put it online with Netlify (demo)
 
 1. Go to **Netlify → Add new project → Deploy manually**.
-2. Drag the extracted `medifind-lk-v0.1` folder into the deployment area (or upload its contents).
+2. Deploy a separate copy of the site files with `index.html` at the root. For a demo, exclude `config.js` and any renamed configuration files from the upload.
 3. Netlify will host `index.html`, CSS, JavaScript and icons as a static website.
 4. Open the generated HTTPS `.netlify.app` site on your computer or phone.
 
